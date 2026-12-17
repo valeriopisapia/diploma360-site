@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "template_version": "1.1.0",
+  "template_version": "1.3.0",
   "answers": {
     "name": "Diploma360 Site",
     "slug": "diploma360-site",
@@ -16,9 +16,9 @@
       "ownership": "template"
     },
     "AGENTS.md": {
-      "sha256": "19c07eb7ca3eee12acea90755170a0876d53f04fd49af9594416a7ba05941c0f",
+      "sha256": "3d29c5409ddda97a41d5826d8cd79e67cd6ed298df56203e461151fbc75bd469",
       "ownership": "block",
-      "block_sha256": "4263e7b2fbd5772ad6570a056d7c3c18278b2a0a35dfbd0ce3320e1a967725b6"
+      "block_sha256": "e274570d3924af0017c4746db4a553647184360d24079b96f53085240ca2d643"
     },
     "CLAUDE.md": {
       "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
