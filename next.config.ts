@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const isLaScuola360 = process.env.NEXT_PUBLIC_BRAND === 'lascuola360'
+const isSchoolr = process.env.NEXT_PUBLIC_BRAND === 'schoolr'
 
 const nextConfig: NextConfig = {
   output: 'standalone',
@@ -18,6 +19,16 @@ const nextConfig: NextConfig = {
         destination: isLaScuola360 ? '/:path' : '/:path*',
         permanent: true,
       },
+      // Voucher welfare (Epassi ecc.): la pagina di riscatto vive sulla piattaforma, ma il
+      // link in circolazione punta al dominio del sito. Vale anche per schoolr: i redirect
+      // girano prima di proxy.ts, che altrimenti manderebbe il path alla home.
+      ...(isLaScuola360 || isSchoolr ? [
+        {
+          source: '/voucher-coupon',
+          destination: 'https://app.lascuola360.it/voucher-coupon',
+          permanent: false,
+        },
+      ] : []),
     ]
   },
   async rewrites() {

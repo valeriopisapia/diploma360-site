@@ -34,3 +34,27 @@ it('keeps the existing HTML redirect and has no blog proxy for Diploma360', asyn
     { source: '/q/:codice', destination: 'https://kit-clienti-lascuola360.netlify.app/q/:codice' },
   ])
 })
+
+// La pagina di riscatto dei voucher welfare (Epassi ecc.) vive sulla piattaforma,
+// ma il link in circolazione punta al dominio del sito.
+it.each(['lascuola360', 'schoolr'])('sends /voucher-coupon to the platform for %s', async (brandId) => {
+  vi.stubEnv('NEXT_PUBLIC_BRAND', brandId)
+  vi.resetModules()
+  const config = (await import('./next.config')).default
+  const redirects = await config.redirects!()
+
+  expect(redirects).toContainEqual({
+    source: '/voucher-coupon',
+    destination: 'https://app.lascuola360.it/voucher-coupon',
+    permanent: false,
+  })
+})
+
+it('has no voucher redirect for Diploma360', async () => {
+  vi.stubEnv('NEXT_PUBLIC_BRAND', 'diploma360')
+  vi.resetModules()
+  const config = (await import('./next.config')).default
+  const redirects = await config.redirects!()
+
+  expect(redirects.some((r) => r.source === '/voucher-coupon')).toBe(false)
+})
